@@ -5,69 +5,85 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      children: [
-        Column(
-          children: [
-            Image.asset(
-              "assets/images/1.png",
-              width: 200,
-              height: 200,
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          TextButton(
+            onPressed: () {
+              print("TextButton Click");
+            },
+            style: TextButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: Colors.black,
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'หม้อไฟญี่ปุ่น',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF4DD0E1), // ฟ้าชัดขึ้น
+            child: const Text.rich(
+              TextSpan(
+                text: '',
+                children: [
+                  TextSpan(
+                    text: 'Click',
+                    style: TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.red,
+                    ),
+                  ),
+                ],
               ),
-              textAlign: TextAlign.center,
             ),
-          ],
-        ),
-        const SizedBox(height: 15),
-        Column(
-          children: [
-            Image.asset(
-              "assets/images/4.png",
-              width: 200,
-              height: 200,
+          ),
+
+          const SizedBox(height: 10),
+
+          FilledButton(
+            onPressed: () {
+              print("FilledButton Click");
+            },
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.green,
+              foregroundColor: Colors.white,
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'สเต็กเนื้อกับไข่ดาว',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF81C784), // เขียวอ่อนเข้ม
-              ),
-              textAlign: TextAlign.center,
+            child: const Text(
+              "Click",
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
             ),
-          ],
-        ),
-        const SizedBox(height: 15),
-        Column(
-          children: [
-            Image.asset(
-              "assets/images/7.png",
-              width: 200,
-              height: 200,
+          ),
+
+          const SizedBox(height: 10),
+
+          OutlinedButton(
+            onPressed: () {
+              print("OutlinedButton Click");
+            },
+            style: OutlinedButton.styleFrom(
+              backgroundColor: Colors.yellow,
+              foregroundColor: const Color.fromARGB(51, 255, 255, 255),
+              side: const BorderSide(color: Color.fromARGB(255, 255, 255, 255)),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'ราเมงญี่ปุ่น',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFFF06292), // ชมพูเข้ม
-              ),
-              textAlign: TextAlign.center,
+            child: const Text(
+              "Click",
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
             ),
-          ],
-        ),
-      ],
+          ),
+
+          const SizedBox(height: 10),
+
+          ElevatedButton(
+            onPressed: () {
+              print("ElevatedButton Click");
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue,
+              foregroundColor: const Color.fromARGB(50, 255, 255, 255),
+            ),
+            child: const Text(
+              "Click",
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

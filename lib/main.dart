@@ -1,18 +1,33 @@
 import 'package:flutter/material.dart';
-import 'screen/home.dart';
+import 'screen/item.dart'; // ต้องตรงกับ path จริง
 
 void main() {
-  runApp(
-    MaterialApp(
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
+        backgroundColor: const Color(0xFFFDFDFD), // พื้นหลังโทนอ่อน
         appBar: AppBar(
-          title: const Text("CET App my114"),
-          backgroundColor: Color.fromARGB(255, 228, 159, 238),
+          title: const Text(
+            "CET App my114",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
+            ),
+          ),
+          backgroundColor: const Color(0xFFB5E0FF), // ฟ้าพาสเทล
           centerTitle: true,
+          elevation: 0,
         ),
-        body: const Home(),
+        body: const Item(), // ใช้งาน Item จาก item.dart
       ),
-    ),
-  );
+    );
+  }
 }
